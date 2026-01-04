@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZakatLogic - Intelligent Zakat Calculator</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Sidebar Navigation -->
+      <aside class="sidebar">
+        <div class="brand">
+          <i class="fas fa-kaaba"></i>
+          <div>
+            <h1>ZakatLogic</h1>
+          </div>
+        </div>
+
+        <nav>
+          <!-- Note: IDs kept for script compatibility -->
+          <button
+            onclick="showPage('kalkulator')"
+            id="nav-kalkulator"
+            class="active"
+          >
+            <i class="fas fa-calculator"></i> <span>Kalkulator</span>
+          </button>
+          <button onclick="showPage('tentang')" id="nav-tentang">
+            <i class="fas fa-id-card"></i> <span>Profile</span>
+          </button>
+          <button onclick="showPage('infografis')" id="nav-infografis">
+            <i class="fas fa-book-open"></i> <span>Panduan</span>
+          </button>
+          <button onclick="showPage('tabel')" id="nav-tabel">
+            <i class="fas fa-table"></i> <span>Tabel Kebenaran</span>
+          </button>
+          <button onclick="showPage('dalil')" id="nav-dalil">
+            <i class="fas fa-quran"></i> <span>Dalil & Dasar</span>
+          </button>
+          <button onclick="showPage('hukum')" id="nav-hukum">
+            <i class="fas fa-balance-scale"></i> <span>Hukum Logika</span>
+          </button>
+          <button onclick="showPage('algoritma')" id="nav-algoritma">
+            <i class="fas fa-code-branch"></i> <span>Algoritma</span>
+          </button>
+        </nav>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Top Bar -->
+        <header class="top-bar">
+          <div class="page-title">
+            <h2 style="color: var(--text-main); font-size: 1.2rem; margin:0;">
+              Dashboard Overview
+            </h2>
+          </div>
+          <div class="user-profile">
+            <div class="user-text">
+              <h4>Nadjia Febrianti</h4>
+              <p>NIM: 256612003</p>
+            </div>
+            <div class="avatar">NF</div>
+          </div>
+        </header>
+
+        <!-- CONTENT SECTIONS -->
+
+        <!-- Kalkulator (Default Active) -->
+        <section id="kalkulator" class="active">
+          <div class="card">
+            <h2><i class="fas fa-calculator"></i> Kalkulator Zakat Pintar</h2>
+            <div class="kalkulator">
+              <div class="info-box">
+                <strong>Asumsi Kurs & Nisab:</strong>
+                <ul>
+                  <li>
+                    Harga Beras: <strong>Rp 13.000 /kg</strong> (Asumsi Fitrah)
+                  </li>
+                  <li>Harga Emas: <strong>Rp 2.321.000 /gram</strong></li>
+                  <li>
+                    Harga Perak: <strong>Rp 20.000 /gram</strong> (Asumsi)
+                  </li>
+                  <li>Harga Gabah: <strong>Rp 6.000 /kg</strong> (Asumsi)</li>
+                  <li>
+                    Nisab Harta Maal (Uang, Niaga, dll):
+                    <strong>Rp 197.285.000</strong>
+                  </li>
+                  <li>
+                    Nisab Penghasilan: <strong>Rp 16.440.417 /bulan</strong>
+                  </li>
+                </ul>
+              </div>
+
+              <hr
+                style="border: 0; border-top: 1px solid var(--glass-border); margin: 20px 0;"
+              />
+
+              <div class="radio-grup-utama">
+                <div>
+                  <input
+                    type="radio"
+                    name="jenisZakatUtama"
+                    id="radioZakatMal"
+                    value="mal"
+                    onclick="gantiTampilanZakat()"
+                    checked
+                    hidden
+                  />
+                  <label for="radioZakatMal">Hitung Zakat Mal</label>
+                </div>
+                <div>
+                  <input
+                    type="radio"
+                    name="jenisZakatUtama"
+                    id="radioZakatFitrah"
+                    value="fitrah"
+                    onclick="gantiTampilanZakat()"
+                    hidden
+                  />
+                  <label for="radioZakatFitrah">Hitung Zakat Fitrah</label>
+                </div>
+              </div>
+
+              <hr
+                style="border: 0; border-top: 1px solid var(--glass-border); margin: 20px 0;"
+              />
+
+              <!-- Kalkulator Zakat Mal -->
+              <div id="kalkulatorZakatMal">
+                <!-- Emas -->
+                <div>
+                  <label class="checkbox-utama">
+                    <input
+                      type="checkbox"
+                      id="checkEmas"
+                      onclick="toggleForm('Emas')"
+                    />
+                    Zakat Emas
+                  </label>
+                </div>
+                <div
+                  id="formEmas"
+                  class="form-zakat-grup"
+                  style="display: none;"
+                >
+                  <div>
+                    <label for="jumlahEmas">Jumlah Emas (gram):</label
+                    ><input
+                      type="number"
+                      id="jumlahEmas"
+                      placeholder="Contoh: 90"
+                    />
+                  </div>
+                  <div>
+                    <label for="lamaHaulEmas"
+                      >Lama Kepemilikan (haul, dalam tahun):</label
+                    ><input
+                      type="number"
+                      id="lamaHaulEmas"
+                      placeholder="Contoh: 1"
+                    />
+                  </div>
+                </div>
+
+                <!-- Perak -->
+                <div>
+                  <label class="checkbox-utama">
+                    <input
+                      type="checkbox"
+                      id="checkPerak"
+                      onclick="toggleForm('Perak')"
+                    />
+                    Zakat Perak
+                  </label>
+                </div>
+                <div
+                  id="formPerak"
+                  class="form-zakat-grup"
+                  style="display: none;"
+                >
+                  <div>
+                    <label for="jumlahPerak">Jumlah Perak (gram):</label
+                    ><input
+                      type="number"
+                      id="jumlahPerak"
+                      placeholder="Contoh: 600"
+                    />
+                  </div>
+                  <div>
+                    <label for="lamaHaulPerak"
+                      >Lama Kepemilikan (haul, dalam tahun):</label
+                    ><input
+                      type="number"
+                      id="lamaHaulPerak"
+                      placeholder="Contoh: 1"
+                    />
+                  </div>
+                </div>
+
+                <!-- Tabungan -->
+                <div>
+                  <label class="checkbox-utama">
+                    <input
+                      type="checkbox"
+                      id="checkTabungan"
+                      onclick="toggleForm('Tabungan')"
+                    />
+                    Zakat Tabungan, Uang, Investasi, dll
+                  </label>
+                </div>
+                <div
+                  id="formTabungan"
+                  class="form-zakat-grup"
+                  style="display: none;"
+                >
+                  <div>
+                    <label for="jumlahTabungan">Total Nilai (Rp):</label
+                    ><input
+                      type="number"
+                      id="jumlahTabungan"
+                      placeholder="Contoh: 200000000"
+                    />
+                  </div>
+                  <div>
+                    <label for="lamaHaulTabungan"
+                      >Lama Kepemilikan (haul, dalam tahun):</label
+                    ><input
+                      type="number"
+                      id="lamaHaulTabungan"
+                      placeholder="Contoh: 1"
+                    />
+                  </div>
+                </div>
+
+                <!-- Perniagaan -->
+                <div>
+                  <label class="checkbox-utama">
+                    <input
+                      type="checkbox"
+                      id="checkPerniagaan"
+                      onclick="toggleForm('Perniagaan')"
+                    />
+                    Zakat Perniagaan
+                  </label>
+                </div>
+                <div
+                  id="formPerniagaan"
+                  class="form-zakat-grup"
+                  style="display: none;"
+                >
+                  <div>
+                    <label for="nilaiPerniagaan"
+                      >Nilai Aset Lancar (setelah dikurangi utang) (Rp):</label
+                    ><input
+                      type="number"
+                      id="nilaiPerniagaan"
+                      placeholder="Contoh: 250000000"
+                    />
+                  </div>
+                  <div>
+                    <label for="lamaHaulPerniagaan"
+                      >Lama Kepemilikan (haul, dalam tahun):</label
+                    ><input
+                      type="number"
+                      id="lamaHaulPerniagaan"
+                      placeholder="Contoh: 1"
+                    />
+                  </div>
+                </div>
+
+                <!-- Pertanian -->
+                <div>
+                  <label class="checkbox-utama">
+                    <input
+                      type="checkbox"
+                      id="checkPertanian"
+                      onclick="toggleForm('Pertanian')"
+                    />
+                    Zakat Pertanian
+                  </label>
+                </div>
+                <div
+                  id="formPertanian"
+                  class="form-zakat-grup"
+                  style="display: none;"
+                >
+                  <div>
+                    <label for="jumlahPanen">Jumlah Panen (kg gabah):</label
+                    ><input
+                      type="number"
+                      id="jumlahPanen"
+                      placeholder="Contoh: 700"
+                    />
+                  </div>
+                  <div>
+                    <label for="jenisIrigasi">Jenis Irigasi:</label>
+                    <select id="jenisIrigasi">
+                      <option value="hujan">Tadah Hujan (Zakat 10%)</option>
+                      <option value="biaya">Irigasi Berbiaya (Zakat 5%)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Penghasilan -->
+                <div>
+                  <label class="checkbox-utama">
+                    <input
+                      type="checkbox"
+                      id="checkPenghasilan"
+                      onclick="toggleForm('Penghasilan')"
+                    />
+                    Zakat Penghasilan
+                  </label>
+                </div>
+                <div
+                  id="formPenghasilan"
+                  class="form-zakat-grup"
+                  style="display: none;"
+                >
+                  <div>
+                    <label for="jumlahPenghasilan"
+                      >Penghasilan per Bulan (Rp):</label
+                    ><input
+                      type="number"
+                      id="jumlahPenghasilan"
+                      placeholder="Contoh: 17000000"
+                    />
+                  </div>
+                  <div>
+                    <label for="penghasilanTambahan"
+                      >Penghasilan Tambahan/Bonus (Rp):</label
+                    ><input
+                      type="number"
+                      id="penghasilanTambahan"
+                      placeholder="Contoh: 1000000"
+                      value="0"
+                    />
+                  </div>
+                </div>
+
+                <!-- Peternakan -->
+                <div>
+                  <label class="checkbox-utama">
+                    <input
+                      type="checkbox"
+                      id="checkPeternakan"
+                      onclick="toggleForm('Peternakan')"
+                    />
+                    Zakat Peternakan / Perikanan
+                  </label>
+                </div>
+                <div
+                  id="formPeternakan"
+                  class="form-zakat-grup"
+                  style="display: none;"
+                >
+                  <div>
+                    <label for="nilaiPeternakan"
+                      >Total Nilai Jual Ternak (Rp):</label
+                    ><input
+                      type="number"
+                      id="nilaiPeternakan"
+                      placeholder="Contoh: 200000000"
+                    />
+                  </div>
+                  <div>
+                    <label for="lamaHaulPeternakan"
+                      >Lama Kepemilikan (haul, dalam tahun):</label
+                    ><input
+                      type="number"
+                      id="lamaHaulPeternakan"
+                      placeholder="Contoh: 1"
+                    />
+                  </div>
+                </div>
+
+                <!-- Pertambangan -->
+                <div>
+                  <label class="checkbox-utama">
+                    <input
+                      type="checkbox"
+                      id="checkPertambangan"
+                      onclick="toggleForm('Pertambangan')"
+                    />
+                    Zakat Pertambangan
+                  </label>
+                </div>
+                <div
+                  id="formPertambangan"
+                  class="form-zakat-grup"
+                  style="display: none;"
+                >
+                  <div>
+                    <label for="nilaiPertambangan"
+                      >Nilai Hasil Tambang (Rp):</label
+                    ><input
+                      type="number"
+                      id="nilaiPertambangan"
+                      placeholder="Contoh: 300000000"
+                    />
+                  </div>
+                </div>
+
+                <!-- Rikaz -->
+                <div>
+                  <label class="checkbox-utama">
+                    <input
+                      type="checkbox"
+                      id="checkRikaz"
+                      onclick="toggleForm('Rikaz')"
+                    />
+                    Zakat Rikaz (Harta Temuan)
+                  </label>
+                </div>
+                <div
+                  id="formRikaz"
+                  class="form-zakat-grup"
+                  style="display: none;"
+                >
+                  <div>
+                    <label for="nilaiRikaz">Nilai Harta Temuan (Rp):</label
+                    ><input
+                      type="number"
+                      id="nilaiRikaz"
+                      placeholder="Contoh: 50000000"
+                    />
+                  </div>
+                </div>
+
+                <button onclick="hitungTotalZakat()">
+                  <i class="fas fa-calculator"></i> Hitung Total Zakat Mal
+                </button>
+                <h3 id="totalZakatRupiah">Total Zakat Anda: Rp 0</h3>
+                <div id="rincianZakat">
+                  <ul id="rincianList">
+                    <li class="tidak-wajib">
+                      Pilih jenis zakat dan isi datanya, lalu hitung.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Kalkulator Zakat Fitrah -->
+              <div id="kalkulatorZakatFitrah" style="display: none;">
+                <div style="margin-bottom: 2rem;">
+                  <label for="jumlahJiwa">Jumlah Jiwa (orang):</label>
+                  <input
+                    type="number"
+                    id="jumlahJiwa"
+                    placeholder="Contoh: 2"
+                    value="1"
+                  />
+                </div>
+                <div style="margin-bottom: 2rem;">
+                  <label for="jenisFitrah">Jenis Pembayaran:</label>
+                  <select id="jenisFitrah">
+                    <option value="beras_2_5">Beras 2.5 kg</option>
+                    <option value="beras_3_0">Beras 3.0 kg</option>
+                    <option value="uang_2_5">Uang (setara 2.5 kg beras)</option>
+                    <option value="uang_3_0">Uang (setara 3.0 kg beras)</option>
+                  </select>
+                </div>
+
+                <button onclick="hitungZakatFitrah()">
+                  <i class="fas fa-user-friends"></i> Hitung Zakat Fitrah
+                </button>
+
+                <h3 id="totalZakatFitrah">...</h3>
+              </div>
+
+              <!-- Distribusi Zakat -->
+              <div
+                id="distribusiContainer"
+                class="distribusi-container"
+                style="display: none;"
+              >
+                <h3>
+                  <i class="fas fa-hand-holding-heart"></i> Distribusi Zakat
+                  (QS. At-Taubah [9]: 60)
+                </h3>
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">
+                  Pilih golongan mustahik (penerima) untuk didistribusikan:
+                </p>
+                <ul class="mustahik-list">
+                  <li>
+                    <div>
+                      <input
+                        type="checkbox"
+                        class="mustahik-check"
+                        id="checkFakir"
+                        value="Fakir"
+                        onclick="updateTampilanMustahik()"
+                      />
+                      <label for="checkFakir">Fakir</label>
+                    </div>
+                    <small
+                      id="dalilFakir"
+                      class="dalil-text"
+                      style="display: none;"
+                    ></small>
+                  </li>
+
+                  <li>
+                    <div>
+                      <input
+                        type="checkbox"
+                        class="mustahik-check"
+                        id="checkMiskin"
+                        value="Miskin"
+                        onclick="updateTampilanMustahik()"
+                      />
+                      <label for="checkMiskin">Miskin</label>
+                    </div>
+                    <small
+                      id="dalilMiskin"
+                      class="dalil-text"
+                      style="display: none;"
+                    ></small>
+                  </li>
+
+                  <li>
+                    <div>
+                      <input
+                        type="checkbox"
+                        class="mustahik-check"
+                        id="checkAmil"
+                        value="Amil"
+                        onclick="updateTampilanMustahik()"
+                      />
+                      <label for="checkAmil">Amil (Panitia)</label>
+                    </div>
+                    <small
+                      id="dalilAmil"
+                      class="dalil-text"
+                      style="display: none;"
+                    ></small>
+                  </li>
+
+                  <li>
+                    <div>
+                      <input
+                        type="checkbox"
+                        class="mustahik-check"
+                        id="checkMuallaf"
+                        value="Muallaf"
+                        onclick="updateTampilanMustahik()"
+                      />
+                      <label for="checkMuallaf">Mu'allaf</label>
+                    </div>
+                    <small
+                      id="dalilMuallaf"
+                      class="dalil-text"
+                      style="display: none;"
+                    ></small>
+                  </li>
+
+                  <li>
+                    <div>
+                      <input
+                        type="checkbox"
+                        class="mustahik-check"
+                        id="checkRiqab"
+                        value="Riqab"
+                        onclick="updateTampilanMustahik()"
+                      />
+                      <label for="checkRiqab">Riqab (Hamba Sahaya)</label>
+                    </div>
+                    <small
+                      id="dalilRiqab"
+                      class="dalil-text"
+                      style="display: none;"
+                    ></small>
+                  </li>
+
+                  <li>
+                    <div>
+                      <input
+                        type="checkbox"
+                        class="mustahik-check"
+                        id="checkGharim"
+                        value="Gharim"
+                        onclick="updateTampilanMustahik()"
+                      />
+                      <label for="checkGharim">Gharim (Berutang)</label>
+                    </div>
+                    <small
+                      id="dalilGharim"
+                      class="dalil-text"
+                      style="display: none;"
+                    ></small>
+                  </li>
+
+                  <li>
+                    <div>
+                      <input
+                        type="checkbox"
+                        class="mustahik-check"
+                        id="checkFisabilillah"
+                        value="Fi Sabilillah"
+                        onclick="updateTampilanMustahik()"
+                      />
+                      <label for="checkFisabilillah">Fi Sabilillah</label>
+                    </div>
+                    <small
+                      id="dalilFisabilillah"
+                      class="dalil-text"
+                      style="display: none;"
+                    ></small>
+                  </li>
+
+                  <li>
+                    <div>
+                      <input
+                        type="checkbox"
+                        class="mustahik-check"
+                        id="checkIbnuSabil"
+                        value="Ibnu Sabil"
+                        onclick="updateTampilanMustahik()"
+                      />
+                      <label for="checkIbnuSabil">Ibnu Sabil (Musafir)</label>
+                    </div>
+                    <small
+                      id="dalilIbnuSabil"
+                      class="dalil-text"
+                      style="display: none;"
+                    ></small>
+                  </li>
+                </ul>
+
+                <p
+                  id="distribusiError"
+                  class="distribusi-error"
+                  style="display: none;"
+                ></p>
+
+                <div id="hasilDistribusi">
+                  <p id="hasilDistribusiIntro">
+                    Silakan hitung total zakat Anda terlebih dahulu.
+                  </p>
+                  <ul
+                    id="hasilDistribusiList"
+                    class="hasil-distribusi-list"
+                    style="display: none;"
+                  ></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Profile / Tentang -->
+        <section id="tentang">
+          <div class="card">
+            <h2><i class="fas fa-user-circle"></i> Mahasiswa Profile</h2>
+
+            <div class="profile-hero">
+              <div class="profile-pic-large">
+                <i class="fas fa-user-graduate"></i>
+              </div>
+              <div class="profile-details">
+                <h3>Nadjia Febrianti</h3>
+                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                  <span class="tag">NIM: 256612003</span>
+                  <span
+                    class="tag"
+                    style="background: rgba(16, 185, 129, 0.2); color: var(--primary);"
+                    >Informatika</span
+                  >
+                  <span
+                    class="tag"
+                    style="background: rgba(59, 130, 246, 0.2); color: #60a5fa;"
+                    >Logic Expert</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div
+              style="margin-top: 2rem; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));"
+            >
+              <div
+                style="background: rgba(255,255,255,0.03); padding: 1.5rem; border-radius: 12px;"
+              >
+                <h4 style="color: var(--text-muted); margin-bottom: 0.5rem;">
+                  Tentang Project
+                </h4>
+                <p>
+                  Aplikasi ini dikembangkan untuk memenuhi tugas UAS Matematika
+                  Logika. Mengimplementasikan algoritma logika proposisional
+                  dalam penentuan hukum wajib zakat.
+                </p>
+              </div>
+
+              <div
+                style="background: rgba(255,255,255,0.03); padding: 1.5rem; border-radius: 12px;"
+              >
+                <h4 style="color: var(--text-muted); margin-bottom: 0.5rem;">
+                  Dosen Pengampu
+                </h4>
+                <ul style="list-style: none; color: var(--text-main);">
+                  <li>
+                    <i
+                      class="fas fa-chalkboard-teacher"
+                      style="color: var(--secondary);"
+                    ></i>
+                    Iin Sholihin, M.Kom
+                  </li>
+                  <li>
+                    <small style="color: var(--text-muted);"
+                      >NIDN: 5943765666130312</small
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Other Sections (Table, Dalil, etc) -->
+        <section id="infografis">
+          <div class="card">
+            <h2><i class="fas fa-book-open"></i> Panduan Visual</h2>
+            <div
+              style="text-align: center; background: rgba(0,0,0,0.2); padding: 1rem; border-radius: 12px;"
+            >
+              <img
+                src="infografis.jpg"
+                alt="Infografis"
+                style="max-width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.3);"
+              />
+            </div>
+          </div>
+        </section>
+
+        <section id="tabel">
+          <div class="card">
+            <h2><i class="fas fa-table"></i> Tabel Kebenaran</h2>
+            <p style="color: var(--text-muted);">
+              Logika: <code>Wajib = Islam ∧ (Harta ≥ Nisab) ∧ Haul</code>
+            </p>
+
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Islam (p)</th>
+                    <th>Nisab (q)</th>
+                    <th>Haul (r)</th>
+                    <th>Output (Wajib)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="true-cell">TRUE</td>
+                    <td class="true-cell">TRUE</td>
+                    <td class="true-cell">TRUE</td>
+                    <td class="true-cell">TRUE</td>
+                  </tr>
+                  <tr>
+                    <td class="true-cell">TRUE</td>
+                    <td class="true-cell">TRUE</td>
+                    <td class="false-cell">FALSE</td>
+                    <td class="false-cell">FALSE</td>
+                  </tr>
+                  <tr>
+                    <td class="true-cell">TRUE</td>
+                    <td class="false-cell">FALSE</td>
+                    <td class="true-cell">TRUE</td>
+                    <td class="false-cell">FALSE</td>
+                  </tr>
+                  <tr>
+                    <td class="false-cell">FALSE</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td class="false-cell">FALSE</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="dalil">
+          <div class="card">
+            <h2><i class="fas fa-quran"></i> Dalil Naqli</h2>
+            <div style="display: grid; gap: 1.5rem;">
+              <div
+                style="background: rgba(255,255,255,0.03); padding: 1.5rem; border-radius: 12px; border-right: 4px solid var(--primary);"
+              >
+                <h3
+                  style="font-family: serif; font-size: 1.8rem; direction: rtl; color: var(--secondary);"
+                >
+                  خُذْ رَأْسَ أَمْوَالِهِمْ صَدَقَةً
+                </h3>
+                <p style="margin-top: 1rem; font-style: italic;">
+                  "Ambillah zakat dari sebagian harta mereka..." (QS. At-Taubah:
+                  103)
+                </p>
+              </div>
+              <div
+                style="background: rgba(255,255,255,0.03); padding: 1.5rem; border-radius: 12px; border-right: 4px solid var(--primary);"
+              >
+                <h3
+                  style="font-family: serif; font-size: 1.8rem; direction: rtl; color: var(--secondary);"
+                >
+                  وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ
+                </h3>
+                <p style="margin-top: 1rem; font-style: italic;">
+                  "Dan dirikanlah shalat, tunaikanlah zakat..." (QS. Al-Baqarah:
+                  43)
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="hukum">
+          <div class="card">
+            <h2><i class="fas fa-balance-scale"></i> Hukum Logika</h2>
+            <div
+              style="display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));"
+            >
+              <div
+                class="bg-item"
+                style="background: rgba(255,255,255,0.03); padding: 1.5rem; border-radius: 12px;"
+              >
+                <h4 style="color: var(--primary);">1. Konjungsi (AND)</h4>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">
+                  Digunakan untuk menggabungkan syarat wajib. Semua syarat harus
+                  TRUE agar hasil TRUE.
+                </p>
+              </div>
+              <div
+                class="bg-item"
+                style="background: rgba(255,255,255,0.03); padding: 1.5rem; border-radius: 12px;"
+              >
+                <h4 style="color: var(--primary);">2. Implikasi</h4>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">
+                  "Jika Syarat Terpenuhi -> Maka Wajib Bayar". Prinsip sebab
+                  akibat.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="algoritma">
+          <div class="card">
+            <h2><i class="fas fa-code-branch"></i> Flowchart Algoritma</h2>
+            <div style="text-align: center;">
+              <img
+                src="Flow_zakat.png"
+                alt="Flowchart"
+                style="max-width: 100%; border-radius: 12px; border: 1px solid var(--glass-border);"
+              />
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+  </body>
+</html>
